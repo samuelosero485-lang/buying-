@@ -1,0 +1,540 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Wholesale | Wholesale Marketplace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;scroll-behavior:smooth}
+:root{--gold:#f5a623;--dark:#101827;--white:#fff}
+body{color:#222;background:#fff}
+a{text-decoration:none}
+header{background:#101827;position:sticky;top:0;z-index:1000}
+.navbar{max-width:1400px;margin:auto;padding:17px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800;color:white}
+.logo i,.logo span,footer span{color:var(--gold)}
+.nav-links{display:flex;gap:25px}
+.nav-links a{color:white;font-size:14px;transition:.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;gap:15px;align-items:center}
+.cart-btn{background:var(--gold);border:0;padding:12px 17px;border-radius:5px;cursor:pointer;font-weight:600}
+#cartCount{background:var(--dark);color:white;border-radius:50%;padding:2px 7px}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:22px}
+
+/* PAGE 1: HERO */
+.hero{
+min-height:760px;
+background:linear-gradient(90deg,rgba(5,12,25,.93),rgba(5,12,25,.35)),
+url('https://images.unsplash.com/photo-1553413077-190dd305871c?w=1800') center/cover no-repeat;
+display:flex;align-items:center;padding:80px 9%;position:relative;color:white;
+}
+.hero-content{max-width:720px;animation:appear 1.2s}
+.hero-tag{color:var(--gold);font-weight:700;letter-spacing:4px;font-size:14px}
+.hero h1{font-size:clamp(45px,6vw,80px);line-height:1.15;margin:25px 0;font-weight:800}
+.hero h1 span{color:var(--gold)}
+.hero-description{font-size:17px;color:#ddd;line-height:1.9;max-width:600px}
+.hero-buttons{display:flex;gap:15px;margin-top:35px;flex-wrap:wrap}
+.btn-primary,.btn-outline,.btn-light{padding:15px 28px;border-radius:5px;font-weight:700;display:inline-block;transition:.3s}
+.btn-primary{background:var(--gold);color:#111}
+.btn-primary:hover{background:#fff;transform:translateY(-4px)}
+.btn-outline{border:1px solid white;color:white}
+.btn-outline:hover{background:white;color:#111}
+.hero-bottom{position:absolute;bottom:35px;left:9%;display:flex;gap:40px;flex-wrap:wrap}
+.hero-bottom div{display:flex;gap:12px;align-items:center}
+.hero-bottom i{color:var(--gold);font-size:25px}
+.hero-bottom strong{display:block;font-size:14px}
+.hero-bottom small{color:#ddd}
+
+/* PROMO */
+.promo-strip{background:var(--gold);padding:17px;text-align:center;font-weight:700;color:#111;letter-spacing:1px}
+
+/* GENERAL SECTIONS */
+.section{padding:90px 8%}
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading small{color:#d88b0c;font-weight:700;letter-spacing:3px}
+.section-heading h2{font-size:36px;color:var(--dark);margin:12px 0}
+.section-heading p{color:#777}
+
+/* PAGE 2: CATEGORIES */
+.categories{background:#f7f8fa}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.category-card{height:300px;position:relative;border-radius:12px;overflow:hidden;cursor:pointer}
+.category-card img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.category-card:hover img{transform:scale(1.12)}
+.category-overlay{position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;flex-direction:column;justify-content:flex-end;padding:25px;color:white}
+.category-overlay h3{font-size:24px}
+.category-overlay p{font-size:13px;color:#ddd;margin:5px 0 12px}
+.category-overlay a{color:var(--gold);font-weight:700}
+
+/* PAGE 3: FEATURED PRODUCTS */
+.products{background:white}
+.shop-controls{display:flex;justify-content:space-between;gap:15px;margin-bottom:35px}
+.shop-controls input,.shop-controls select{padding:14px;border:1px solid #ddd;border-radius:5px;outline:none}
+.shop-controls input{width:65%}
+.shop-controls select{width:30%}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.product-card{background:white;border:1px solid #eee;border-radius:10px;overflow:hidden;transition:.3s;position:relative}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 12px 30px #ddd}
+.product-card img{width:100%;height:220px;object-fit:cover}
+.product-info{padding:18px}
+.product-info small{color:#999}
+.product-info h3{font-size:16px;margin:8px 0}
+.price{color:#d88b0c;font-weight:800;font-size:19px;margin-bottom:13px}
+.product-info button{width:100%;background:var(--dark);color:white;border:0;padding:12px;border-radius:5px;cursor:pointer}
+.product-info button:hover{background:var(--gold);color:#111}
+.sale{position:absolute;top:12px;left:12px;background:#e63946;color:white;padding:6px 12px;border-radius:4px;font-size:12px;font-weight:700}
+
+/* LARGE PROMOTION */
+.bulk-banner{
+min-height:420px;
+background:linear-gradient(90deg,rgba(9,17,31,.95),rgba(9,17,31,.4)),
+url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1600') center/cover;
+display:flex;align-items:center;padding:70px 9%;color:white
+}
+.bulk-content{max-width:650px}
+.bulk-content small{color:var(--gold);letter-spacing:3px;font-weight:700}
+.bulk-content h2{font-size:45px;margin:15px 0}
+.bulk-content p{line-height:1.8;color:#ddd;margin-bottom:25px}
+
+/* WHY CHOOSE US */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin-top:40px}
+.why-card{text-align:center;padding:30px 20px;border:1px solid #eee;border-radius:10px;transition:.3s}
+.why-card:hover{background:var(--dark);color:white;transform:translateY(-5px)}
+.why-card i{font-size:35px;color:var(--gold);margin-bottom:18px}
+.why-card h3{margin-bottom:10px;font-size:17px}
+.why-card p{font-size:13px;color:#888;line-height:1.8}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;background:#f7f8fa}
+.about-image img{width:100%;height:440px;object-fit:cover;border-radius:12px}
+.about-content h2{font-size:37px;margin:15px 0;line-height:1.3;color:var(--dark)}
+.about-content p{color:#777;line-height:1.9;margin-bottom:20px}
+.stats{display:flex;gap:35px;margin:30px 0}
+.stats strong{display:block;color:#d88b0c;font-size:27px}
+.stats span{color:#777;font-size:12px}
+
+/* TESTIMONIALS */
+.testimonials{background:#101827;color:white}
+.testimonials .section-heading h2{color:white}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.testimonial-card{background:#202d40;padding:30px;border-radius:10px}
+.testimonial-card .stars{color:var(--gold);margin-bottom:15px}
+.testimonial-card p{color:#ddd;line-height:1.8;font-size:14px}
+.testimonial-card h4{margin-top:20px;color:var(--gold)}
+
+/* CTA */
+.cta{text-align:center;padding:85px 20px;background:var(--gold)}
+.cta h2{font-size:38px;color:#111;margin-bottom:12px}
+.cta p{margin-bottom:25px;color:#333}
+.btn-dark{background:var(--dark);color:white;padding:15px 30px;display:inline-block;border-radius:5px;font-weight:700}
+
+/* CONTACT */
+.contact{background:#f7f8fa}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+.contact-info{background:var(--dark);color:white;padding:40px;border-radius:10px}
+.contact-info h3{font-size:27px;margin-bottom:15px}
+.contact-info p{margin:22px 0;color:#ddd}
+.contact-info i{color:var(--gold);margin-right:12px}
+.contact-form{display:flex;flex-direction:column;gap:15px}
+.contact-form input,.contact-form textarea{padding:15px;border:1px solid #ddd;border-radius:5px;width:100%;outline:none}
+.contact-form textarea{min-height:150px}
+.whatsapp-link{display:inline-block;background:#25d366;color:white;padding:12px 18px;border-radius:5px;margin-top:15px}
+
+/* FOOTER */
+footer{background:#101827;color:white;text-align:center;padding:50px 20px 20px}
+footer h2{font-size:27px}
+footer p{color:#aaa;margin-top:10px}
+.social-links{margin:25px}
+.social-links a{color:white;background:#26364f;padding:12px;border-radius:50%;margin:5px;display:inline-block;width:42px;height:42px}
+.social-links a:hover{background:var(--gold);color:#111}
+.copyright{border-top:1px solid #344054;padding-top:20px;font-size:13px}
+
+/* SHOPPING CART */
+.cart-overlay{position:fixed;inset:0;background:#0009;z-index:2000;display:none}
+.cart-panel{position:fixed;top:0;right:-450px;width:min(420px,100%);height:100vh;background:white;z-index:2001;padding:25px;transition:.4s;display:flex;flex-direction:column}
+.cart-panel.active{right:0}
+.cart-overlay.active{display:block}
+.cart-header{display:flex;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid #ddd}
+.cart-header button{background:none;border:0;font-size:23px}
+.cart-items{flex:1;overflow-y:auto;padding:20px 0}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;gap:10px}
+.cart-item h4{font-size:14px}
+.cart-item p{color:#d88b0c;font-size:13px}
+.cart-item button{padding:6px;border:0;border-radius:4px;cursor:pointer}
+.cart-footer{border-top:1px solid #ddd;padding-top:20px}
+.checkout-btn{width:100%;margin-top:15px;padding:15px;background:#25d366;color:white;border:0;border-radius:5px;cursor:pointer;font-weight:700}
+
+@keyframes appear{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:950px){
+.product-grid{grid-template-columns:repeat(2,1fr)}
+.why-grid{grid-template-columns:repeat(2,1fr)}
+.category-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+.nav-links{display:none;position:absolute;top:65px;left:0;width:100%;background:var(--dark);padding:25px;flex-direction:column;text-align:center}
+.nav-links.show{display:flex}
+.menu-btn{display:block}
+.logo{font-size:16px}
+.hero{min-height:680px;padding:50px 6%}
+.hero h1{font-size:43px}
+.hero-bottom{left:6%;gap:15px;bottom:20px}
+.hero-bottom small{font-size:10px}
+.category-grid,.product-grid,.why-grid,.testimonial-grid{grid-template-columns:1fr}
+.shop-controls{flex-direction:column}
+.shop-controls input,.shop-controls select{width:100%}
+.about,.contact-grid{grid-template-columns:1fr}
+.about-content h2{font-size:29px}
+.stats{gap:15px}
+.stats strong{font-size:20px}
+.bulk-content h2{font-size:33px}
+.section-heading h2{font-size:28px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+<a href="#home" class="logo"><i class="fas fa-store"></i> PRIME<span>WHOLESALE</span></a>
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Products</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+<div class="nav-right">
+<button class="cart-btn" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i> Cart <span id="cartCount">0</span></button>
+<button class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+</div>
+</nav>
+</header>
+
+<!-- PAGE 1: MAIN HOMEPAGE -->
+<section class="hero" id="home">
+<div class="hero-content">
+<p class="hero-tag">YOUR NUMBER ONE WHOLESALE MARKETPLACE</p>
+<h1>Buy More.<br><span>Save More.</span><br>Grow Your Business.</h1>
+<p class="hero-description">Discover a world of quality products at unbeatable wholesale prices. From electronics and fashion to groceries and household essentials, we bring everything closer to you.</p>
+<div class="hero-buttons">
+<a href="#products" class="btn-primary">START SHOPPING <i class="fas fa-arrow-right"></i></a>
+<a href="#about" class="btn-outline">DISCOVER OUR STORY</a>
+</div>
+</div>
+<div class="hero-bottom">
+<div><i class="fas fa-truck-fast"></i><span><strong>Fast Delivery</strong><small>Across Kenya</small></span></div>
+<div><i class="fas fa-tags"></i><span><strong>Wholesale Prices</strong><small>Save on bulk orders</small></span></div>
+<div><i class="fas fa-shield-alt"></i><span><strong>Trusted Quality</strong><small>Shop confidently</small></span></div>
+</div>
+</section>
+
+<div class="promo-strip">
+<i class="fas fa-fire"></i> BIG WHOLESALE DEALS — BUY MORE AND SAVE MORE! <i class="fas fa-fire"></i>
+</div>
+
+<!-- PAGE 2: CATEGORIES -->
+<section class="section categories" id="categories">
+<div class="section-heading">
+<small>SHOP BY CATEGORY</small>
+<h2>Explore Our Collections</h2>
+<p>Everything you need, all under one roof.</p>
+</div>
+
+<div class="category-grid">
+<div class="category-card" onclick="filterCategory('Electronics')">
+<img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800" alt="Electronics">
+<div class="category-overlay"><h3>Electronics</h3><p>Modern gadgets and accessories</p><a href="#products">SHOP NOW →</a></div>
+</div>
+<div class="category-card" onclick="filterCategory('Fashion')">
+<img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=800" alt="Fashion">
+<div class="category-overlay"><h3>Fashion & Style</h3><p>Trendy clothing and accessories</p><a href="#products">SHOP NOW →</a></div>
+</div>
+<div class="category-card" onclick="filterCategory('Food')">
+<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800" alt="Groceries">
+<div class="category-overlay"><h3>Food & Groceries</h3><p>Quality everyday essentials</p><a href="#products">SHOP NOW →</a></div>
+</div>
+<div class="category-card" onclick="filterCategory('Home')">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800" alt="Furniture">
+<div class="category-overlay"><h3>Home & Furniture</h3><p>Beautiful home essentials</p><a href="#products">SHOP NOW →</a></div>
+</div>
+<div class="category-card" onclick="filterCategory('Electronics')">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800" alt="Accessories">
+<div class="category-overlay"><h3>Accessories</h3><p>Smart everyday accessories</p><a href="#products">SHOP NOW →</a></div>
+</div>
+<div class="category-card" onclick="filterCategory('Home')">
+<img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800" alt="Household">
+<div class="category-overlay"><h3>Household Items</h3><p>Make your home complete</p><a href="#products">SHOP NOW →</a></div>
+</div>
+</div>
+</section>
+
+<!-- PAGE 3: WHOLESALE MARKETPLACE -->
+<section class="section products" id="products">
+<div class="section-heading">
+<small>OUR WHOLESALE MARKETPLACE</small>
+<h2>Discover Amazing Products</h2>
+<p>Choose your favourite products and order today.</p>
+</div>
+
+<div class="shop-controls">
+<input id="searchInput" type="text" placeholder="Search products..." oninput="renderProducts()">
+<select id="categoryFilter" onchange="renderProducts()">
+<option value="All">All Categories</option>
+<option value="Electronics">Electronics</option>
+<option value="Fashion">Fashion</option>
+<option value="Home">Home & Living</option>
+<option value="Food">Food & Groceries</option>
+</select>
+</div>
+<div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- BULK BUYING PROMOTION -->
+<section class="bulk-banner">
+<div class="bulk-content">
+<small>EXCLUSIVE WHOLESALE OFFERS</small>
+<h2>More Products.<br>Better Prices.</h2>
+<p>Are you a retailer, shop owner or business person? Buy in bulk and enjoy competitive wholesale deals designed to help your business grow.</p>
+<a href="#contact" class="btn-primary">ENQUIRE ABOUT BULK ORDERS <i class="fas fa-arrow-right"></i></a>
+</div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+<div class="section-heading">
+<small>WHY SHOP WITH US</small>
+<h2>We Make Wholesale Shopping Better</h2>
+<p>Our commitment is to provide value with every purchase.</p>
+</div>
+<div class="why-grid">
+<div class="why-card"><i class="fas fa-tags"></i><h3>Affordable Prices</h3><p>Enjoy competitive prices on a wide range of products.</p></div>
+<div class="why-card"><i class="fas fa-boxes-stacked"></i><h3>Bulk Orders</h3><p>Purchase multiple products for your shop or business.</p></div>
+<div class="why-card"><i class="fas fa-truck"></i><h3>Reliable Delivery</h3><p>Get your orders delivered conveniently.</p></div>
+<div class="why-card"><i class="fas fa-headset"></i><h3>Customer Support</h3><p>Our team is ready to assist you with your orders.</p></div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+<div class="about-image">
+<img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1000" alt="Wholesale business">
+</div>
+<div class="about-content">
+<small style="color:#d88b0c;font-weight:700;letter-spacing:3px">ABOUT OUR BUSINESS</small>
+<h2>Your Trusted Wholesale Shopping Partner</h2>
+<p>Prime Wholesale is committed to making shopping easier and more affordable. We connect customers and businesses with quality products at competitive wholesale prices.</p>
+<p>Whether you are shopping for your home, retail shop or business, our marketplace makes it easier to discover and order the products you need.</p>
+<div class="stats">
+<div><strong>500+</strong><span>Products</span></div>
+<div><strong>1,000+</strong><span>Customers</span></div>
+<div><strong>100%</strong><span>Commitment</span></div>
+</div>
+<a href="#products" class="btn-primary">SHOP WITH US
+    <br>
+    <br>
+    .1 kakamega town
+    <br>
+    .2 mumias town
+    <br>
+    .3 bungoma town
+    <br>
+    .4 kisii
+    <br>
+     e.t.
+</a>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+<div class="section-heading">
+<small>CLIENT EXPERIENCES</small>
+<h2>What Our Customers Say</h2>
+<p>We value every customer and every order.</p>
+</div>
+<div class="testimonial-grid">
+<div class="testimonial-card"><div class="stars">★★★★★</div><p>"Great shopping experience. The prices are affordable and the ordering process is simple."</p><h4>Wholesale Customer</h4></div>
+<div class="testimonial-card"><div class="stars">★★★★★</div><p>"A convenient marketplace for finding products for my business. I look forward to ordering again."</p><h4>Retail Shop Owner</h4></div>
+<div class="testimonial-card"><div class="stars">★★★★★</div><p>"Excellent customer service and a good variety of products."</p><h4>Happy Customer</h4></div>
+</div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+<h2>Let's Make Wholesale Shopping Easier!</h2>
+<p>Discover great products, enjoy competitive prices and order with confidence.</p>
+<a href="#products" class="btn-dark">EXPLORE OUR PRODUCTS <i class="fas fa-arrow-right"></i></a>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+<div class="section-heading">
+<small>CONTACT US</small>
+<h2>We Are Ready To Help You</h2>
+<p>Talk to us about your orders and wholesale enquiries.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<h3>Let's Talk Business</h3>
+<p>Get in touch with our team for assistance.</p>
+<p><i class="fas fa-phone"></i> +254794164251</p>
+<p><i class="fas fa-envelope"></i> info@primewholesale.com</p>
+<p><i class="fas fa-location-dot"></i> kakamega, Kenya</p>
+<a class="whatsapp-link" href="https://wa.me/254794164251" target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+</div>
+<form class="contact-form" onsubmit="sendMessage(event)">
+<input id="customerName" type="text" placeholder="Your Name" required>
+<input id="customerEmail" type="email" placeholder="Your Email" required>
+<input id="customerSubject" type="text" placeholder="Subject" required>
+<textarea id="customerMessage" placeholder="Your Message" required></textarea>
+<button class="btn-primary" type="submit">SEND MESSAGE <i class="fas fa-paper-plane"></i></button>
+</form>
+</div>
+</section>
+
+<footer>
+<h2>PRIME<span>WHOLESALE</span></h2>
+<p>Your trusted partner for quality wholesale products.</p>
+<div class="social-links">
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-tiktok"></i></a>
+<a href="https://wa.me/254794164251"><i class="fab fa-whatsapp"></i></a>
+</div>
+<p class="copyright">© 2026 Prime Wholesale. All Rights Reserved.</p>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+<div class="cart-header"><h2><i class="fas fa-shopping-bag"></i> Your Cart</h2><button onclick="closeCart()"><i class="fas fa-times"></i></button></div>
+<div id="cartItems" class="cart-items"></div>
+<div class="cart-footer"><h3>Total: KSh <span id="cartTotal">0</span></h3><button class="checkout-btn" onclick="checkout()">ORDER ON WHATSAPP <i class="fab fa-whatsapp"></i></button></div>
+</aside>
+
+<script>
+const WHATSAPP_NUMBER="254794164251";
+
+const products=[
+{id:1,name:"Wireless Headphones",category:"Electronics",price:2500,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
+{id:2,name:"Smart Watch",category:"Electronics",price:1800,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+{id:3,name:"Fashion Sneakers",category:"Fashion",price:3200,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+{id:4,name:"Luxury Handbag",category:"Fashion",price:2800,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"},
+{id:5,name:"Modern Sofa",category:"Home",price:25000,image:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"},
+{id:6,name:"Kitchen Appliances",category:"Home",price:4500,image:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600"},
+{id:7,name:"Fresh Groceries",category:"Food",price:1500,image:"https://images.unsplash.com/photo-1542838132-92c53300491e?w=600"},
+{id:8,name:"Coffee Products",category:"Food",price:1200,image:"https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600"}
+{id:9,name:"smart TV"}
+];
+
+let cart=[];
+
+function renderProducts(){
+const grid=document.getElementById("productGrid");
+const search=document.getElementById("searchInput").value.toLowerCase();
+const category=document.getElementById("categoryFilter").value;
+const filtered=products.filter(p=>p.name.toLowerCase().includes(search)&&(category==="All"||p.category===category));
+grid.innerHTML="";
+if(!filtered.length){grid.innerHTML="<p>No products found.</p>";return;}
+filtered.forEach(p=>{
+grid.innerHTML+=`<div class="product-card">
+<div class="sale">WHOLESALE</div>
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+<div class="product-info"><small>${p.category}</small><h3>${p.name}</h3>
+<div class="price">KSh ${p.price.toLocaleString()}</div>
+<button onclick="addToCart(${p.id})"><i class="fas fa-cart-plus"></i> ADD TO CART</button>
+</div></div>`;
+});
+}
+
+function filterCategory(category){
+document.getElementById("categoryFilter").value=category;
+document.getElementById("searchInput").value="";
+renderProducts();
+}
+
+function addToCart(id){
+const product=products.find(p=>p.id===id);
+const existing=cart.find(item=>item.id===id);
+if(existing)existing.quantity++;
+else cart.push({...product,quantity:1});
+updateCart();
+alert(product.name+" added to your cart!");
+}
+
+function removeFromCart(id){cart=cart.filter(item=>item.id!==id);updateCart();}
+
+function changeQuantity(id,amount){
+const item=cart.find(p=>p.id===id);
+if(!item)return;
+item.quantity+=amount;
+if(item.quantity<=0)removeFromCart(id);
+else updateCart();
+}
+
+function updateCart(){
+const container=document.getElementById("cartItems");
+let total=0,count=0;
+container.innerHTML="";
+cart.forEach(item=>{
+total+=item.price*item.quantity;
+count+=item.quantity;
+container.innerHTML+=`<div class="cart-item">
+<div><h4>${item.name}</h4><p>KSh ${item.price.toLocaleString()} each</p>
+<button onclick="changeQuantity(${item.id},-1)">−</button>
+<strong>${item.quantity}</strong>
+<button onclick="changeQuantity(${item.id},1)">+</button></div>
+<button onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></button>
+</div>`;
+});
+if(!cart.length)container.innerHTML="<p>Your shopping cart is empty.</p>";
+document.getElementById("cartCount").innerText=count;
+document.getElementById("cartTotal").innerText=total.toLocaleString();
+}
+
+function toggleCart(){
+document.getElementById("cartPanel").classList.toggle("active");
+document.getElementById("cartOverlay").classList.toggle("active");
+}
+function closeCart(){
+document.getElementById("cartPanel").classList.remove("active");
+document.getElementById("cartOverlay").classList.remove("active");
+}
+
+function checkout(){
+if(!cart.length){alert("Your cart is empty!");return;}
+let message="Hello Prime Wholesale! I want to place this order:\n\n";
+let total=0;
+cart.forEach(item=>{
+message+=`${item.name} | Quantity: ${item.quantity} | KSh ${(item.price*item.quantity).toLocaleString()}\n`;
+total+=item.price*item.quantity;
+});
+message+=`\nTOTAL: KSh ${total.toLocaleString()}\nPlease assist me with this order.`;
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function toggleMenu(){document.getElementById("navLinks").classList.toggle("show");}
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("show")));
+
+function sendMessage(event){
+event.preventDefault();
+const name=document.getElementById("customerName").value;
+const email=document.getElementById("customerEmail").value;
+const subject=document.getElementById("customerSubject").value;
+const message=document.getElementById("customerMessage").value;
+const text=`Hello Prime Wholesale!\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\nMessage: ${message}`;
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text),"_blank");
+}
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
